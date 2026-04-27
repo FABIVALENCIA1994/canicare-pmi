@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CaniCare PMI | Plataforma Veterinaria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <div class="brand">
+        <span class="logo">🐾</span>
+        <div>
+          <strong>CaniCare PMI</strong>
+          <small>Gestión preventiva y correctiva canina</small>
+        </div>
+      </div>
+      <div class="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#login">Login</a>
+        <a href="#caninos">Caninos</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#historia">Historia clínica</a>
+        <a href="#admin">Panel</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero section">
+      <div class="hero-text">
+        <span class="tag">MVP funcional en ambiente público</span>
+        <h1>Plataforma web para la gestión preventiva y correctiva de servicios de atención canina</h1>
+        <p>
+          CaniCare PMI centraliza la información de propietarios, caninos, citas,
+          historia clínica y controles preventivos para mejorar la atención veterinaria.
+        </p>
+        <div class="buttons">
+          <a class="btn primary" href="#login">Ingresar al sistema</a>
+          <a class="btn secondary" href="#caninos">Registrar canino</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Estado del sistema</h3>
+        <div class="status ok">Servidor público activo</div>
+        <ul>
+          <li>Frontend funcional</li>
+          <li>Flujos simulados del MVP</li>
+          <li>Responsive para PC y móvil</li>
+          <li>Validación académica del proyecto</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="login" class="section">
+      <h2>Inicio de sesión</h2>
+      <p class="subtitle">Acceso por rol para administrador, veterinario, auxiliar y propietario.</p>
+      <div class="card form-card">
+        <label>Correo electrónico</label>
+        <input type="email" value="admin@canicare.com" />
+        <label>Contraseña</label>
+        <input type="password" value="123456" />
+        <label>Rol</label>
+        <select>
+          <option>Administrador de clínica</option>
+          <option>Veterinario</option>
+          <option>Auxiliar / Recepcionista</option>
+          <option>Propietario</option>
+        </select>
+        <button class="btn primary" onclick="showToast('Inicio de sesión exitoso en ambiente de prueba')">Iniciar sesión</button>
+      </div>
+    </section>
+
+    <section id="caninos" class="section soft">
+      <h2>Registro de caninos</h2>
+      <p class="subtitle">Permite registrar, consultar y actualizar la información básica del canino.</p>
+      <div class="grid two">
+        <div class="card form-card">
+          <label>Nombre del canino</label>
+          <input id="nombreCanino" type="text" value="Max" />
+          <label>Raza</label>
+          <input type="text" value="Labrador" />
+          <label>Edad</label>
+          <input type="text" value="3 años" />
+          <label>Propietario</label>
+          <input type="text" value="Laura Gómez" />
+          <button class="btn primary" onclick="showToast('Canino registrado correctamente')">Guardar canino</button>
+        </div>
+        <div class="card">
+          <h3>Ficha canina</h3>
+          <table>
+            <tr><th>Nombre</th><td>Max</td></tr>
+            <tr><th>Raza</th><td>Labrador</td></tr>
+            <tr><th>Estado</th><td><span class="pill">Activo</span></td></tr>
+            <tr><th>Último control</th><td>12/06/2026</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="agenda" class="section">
+      <h2>Agendamiento de citas</h2>
+      <p class="subtitle">Flujo de creación, consulta y seguimiento de citas veterinarias.</p>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Canino</th>
+              <th>Servicio</th>
+              <th>Responsable</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>24/07/2026 09:00</td>
+              <td>Max</td>
+              <td>Consulta preventiva</td>
+              <td>Dra. Martínez</td>
+              <td><span class="pill">Confirmada</span></td>
+            </tr>
+            <tr>
+              <td>24/07/2026 11:30</td>
+              <td>Luna</td>
+              <td>Vacunación</td>
+              <td>Dr. Pérez</td>
+              <td><span class="pill warn">Programada</span></td>
+            </tr>
+            <tr>
+              <td>25/07/2026 15:00</td>
+              <td>Rocky</td>
+              <td>Control correctivo</td>
+              <td>Dra. Martínez</td>
+              <td><span class="pill danger">Pendiente</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="historia" class="section soft">
+      <h2>Historia clínica</h2>
+      <p class="subtitle">Registro de atención preventiva y correctiva con trazabilidad básica.</p>
+      <div class="grid two">
+        <div class="card form-card">
+          <label>Canino</label>
+          <input type="text" value="Max" />
+          <label>Tipo de atención</label>
+          <select>
+            <option>Preventiva</option>
+            <option>Correctiva</option>
+          </select>
+          <label>Diagnóstico</label>
+          <textarea>Paciente estable. Se recomienda control preventivo en 30 días.</textarea>
+          <label>Tratamiento</label>
+          <textarea>Vacuna aplicada y seguimiento periódico.</textarea>
+          <button class="btn primary" onclick="showToast('Historia clínica guardada correctamente')">Guardar atención</button>
+        </div>
+        <div class="card timeline">
+          <h3>Historial reciente</h3>
+          <div class="event">
+            <strong>12/06/2026</strong>
+            <span>Consulta preventiva – Sin novedades críticas</span>
+          </div>
+          <div class="event">
+            <strong>30/05/2026</strong>
+            <span>Desparasitación – Estado vigente</span>
+          </div>
+          <div class="event">
+            <strong>15/05/2026</strong>
+            <span>Vacunación – Próximo refuerzo programado</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="section">
+      <h2>Panel administrativo</h2>
+      <p class="subtitle">Resumen operativo para seguimiento de citas, alertas y servicios.</p>
+      <div class="dashboard">
+        <div class="metric"><strong>18</strong><span>Citas del mes</span></div>
+        <div class="metric"><strong>7</strong><span>Controles pendientes</span></div>
+        <div class="metric"><strong>24</strong><span>Caninos activos</span></div>
+        <div class="metric"><strong>95%</strong><span>Disponibilidad prueba</span></div>
+      </div>
+      <div class="card">
+        <h3>Alertas preventivas</h3>
+        <ul class="alerts">
+          <li>Max tiene control preventivo próximo.</li>
+          <li>Luna requiere refuerzo de vacuna en 7 días.</li>
+          <li>Rocky tiene cita correctiva pendiente de confirmación.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>CaniCare PMI — Proyecto académico de Gerencia de Proyectos Informáticos — 2026</p>
+  </footer>
+
+  <div id="toast" class="toast">Acción ejecutada</div>
+  <script src="script.js"></script>
+</body>
+</html>
